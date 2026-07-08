@@ -23,7 +23,7 @@ BaseItem = {
 
 BaseRecipe = {
     type = "recipe",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     enabled = true,
     energy_required = 1, -- time to craft in seconds (at crafting speed 1)
 }

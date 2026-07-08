@@ -1,16 +1,16 @@
 {
   "name": "pyanadon-tiles-for-vanilla",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "pyanodon tiles for vanilla",
   "author": "freezingSnail",
   "dependencies": [
     "base",
-    "pyindustrygraphics >= 3.0.0",
+    "pyindustrygraphics >= 3.1.0",
     "(?) pyindustry",
     "(?) pyalternativeenergy",
     "(?) space-age"
   ],
   "homepage": "https://github.com/FreezingSnail/pyanadon-tiles-for-vanilla",
   "description": "Vanilla port of pyanadon tiles with or without space age",
-  "factorio_version": "2.0"
+  "factorio_version": "2.1"
 }

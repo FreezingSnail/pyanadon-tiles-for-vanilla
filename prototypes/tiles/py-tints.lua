@@ -4,9 +4,9 @@ require("prototypes.tiles.py-iron")
 require("prototypes.tiles.recipes")
 
 local tiles = {pyAlTile, pyFeTile}
-local category = "chemistry"
+local categories = {"chemistry"}
 if Active_mod_mode == 3 then 
-  category="electrolyzer"
+  categories={"electrolyzer"}
 end
 local ingredients = {
  ["molybdenum"] = {
@@ -113,7 +113,7 @@ for _, t in pairs(tiles) do
     local recipe = {
       type = "recipe",
       name = t.name.."-"..name.."-recipe",
-      category = category,
+      categories = categories,
       localised_name = { "recipe-name." .. tile.name  },
       enabled = true,
       energy_required = 1, -- time to craft in seconds (at crafting speed 1)

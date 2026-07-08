@@ -2,9 +2,9 @@ require("prototypes.functions.helpers")
 require("prototypes.tiles.recipes")
 
 local refcrete = table.deepcopy(data.raw["tile"]["refined-concrete"])
-local category = "chemistry"
+local categories = {"chemistry"}
 if Active_mod_mode == 3 then 
-  category="electrolyzer"
+  categories={"electrolyzer"}
 end
 
 local ingredients = {
@@ -86,7 +86,7 @@ t.order = "a[color-limestone-tile]"
 t.subgroup = "py-tiles"
 t.icon = "__pyindustrygraphics__/graphics/icons/py-limestone-icon.png"
 t.variants = {
-        transition = table.deepcopy(TILE("concrete").variants.transition),
+        transition = table.deepcopy(data.raw["tile"]["concrete"].variants.transition),
         material_background =
         {
             picture = "__pyindustrygraphics__/graphics/tiles/py-limestone/py-limestone.png",
@@ -138,7 +138,7 @@ for _, pair in pairs(metal_tints) do
     local recipe = {
       type = "recipe",
       name = t.name.."-"..name.."-recipe",
-      category = category,
+      categories = categories,
       localised_name = { "recipe-name." .. tile.name  },
       enabled = true,
       energy_required = 1, -- time to craft in seconds (at crafting speed 1)
@@ -192,7 +192,7 @@ end
 local recipe = {
   type = "recipe",
   name = tile.name.."-recipe",
-  category = category,
+  categories = categories,
   localised_name = { "recipe-name." .. tile.name  },
   enabled = true,
   energy_required = 1, -- time to craft in seconds (at crafting speed 1)

@@ -42,7 +42,7 @@ require("prototypes.tiles.recipes")
       local recipe = {
       type = "recipe",
       name = "py-aluminium",
-      category = "crafting-with-fluid",
+      categories = {"crafting-with-fluid"},
       enabled = true,
       energy_required = 1, -- time to craft in seconds (at crafting speed 1)
       ingredients = {
