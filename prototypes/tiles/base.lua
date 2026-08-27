@@ -1,5 +1,9 @@
-require("prototypes.tiles.py-tile")
-require("prototypes.tiles.recipes")
+local config = require("prototypes.tiles.recipes")
+local active_mod_mode = config.active_mod_mode
+local colors_additives = config.colors_additives
+local tile_templates = require("prototypes.tiles.py-tile")
+local base_item = tile_templates.item
+local base_recipe = tile_templates.recipe
 
 local colors = {
 	{ name = "red", chat_color = { r = 1.000, g = 0.266, b = 0.241 } },
@@ -15,10 +19,10 @@ local colors = {
 	{ name = "acid", chat_color = { r = 0.708, g = 0.996, b = 0.134 } },
 }
 
-if Active_mod_mode ~= 3 then
+if active_mod_mode ~= 3 then
 	-- colored crete in py already
 	for _, color_data in ipairs(colors) do
-		local recipe_items = Colors_additives[color_data.name][Active_mod_mode]
+		local recipe_items = colors_additives[color_data.name][active_mod_mode]
 		local ingredient_list = { { type = "item", name = "refined-concrete", amount = 1 } }
 		for _, item in ipairs(recipe_items) do
 			table.insert(ingredient_list, { type = item[1], name = item[2], amount = item[3] })
@@ -31,7 +35,7 @@ if Active_mod_mode ~= 3 then
 		tile.mined_sound = { filename = "__base__/sound/deconstruct-bricks.ogg" }
 		tile.collision_mask = { layers = { ground_tile = true } }
 
-		local item = table.deepcopy(BaseItem)
+		local item = table.deepcopy(base_item)
 		item.name = name
 		item.order = "a[color-ref-crete]"
 		item.subgroup = "py-tiles-2"
@@ -44,7 +48,7 @@ if Active_mod_mode ~= 3 then
 		}
 		item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
 
-		local recipe = table.deepcopy(BaseRecipe)
+		local recipe = table.deepcopy(base_recipe)
 		recipe.type = "recipe"
 		recipe.name = name
 		recipe.ingredients = ingredient_list
@@ -56,17 +60,16 @@ end
 
 -- tutorial grid
 
-local tile = data.raw["tile"]["tutorial-grid"]
+local tutorial_grid = table.deepcopy(data.raw["tile"]["tutorial-grid"])
+tutorial_grid.name = "py-tutorial-grid"
+tutorial_grid.order = "a[color-tut-grid]"
+tutorial_grid.minable = { mining_time = 0.1, result = "tutorial-grid" }
+tutorial_grid.mined_sound = { filename = "__base__/sound/deconstruct-bricks.ogg" }
+tutorial_grid.collision_mask = { layers = { ground_tile = true } }
+tutorial_grid.hidden = false
+tutorial_grid.variants.transition = data.raw["tile"]["concrete"].variants.transition
 
-tile.order = "a[color-tut-grid]"
-tile.minable = { mining_time = 0.1, result = "tutorial-grid" }
-tile.mined_sound = { filename = "__base__/sound/deconstruct-bricks.ogg" }
-tile.collision_mask = { layers = { ground_tile = true } }
-tile.hidden = false
-tile.minable = { mining_time = 0.1, result = "tutorial-grid" }
-tile.variants.transition = data.raw["tile"]["concrete"].variants.transition
-
-local item = table.deepcopy(BaseItem)
+local item = table.deepcopy(base_item)
 item.name = "tutorial-grid"
 item.order = "a[color-tut-grid]"
 item.subgroup = "py-tiles-2"
@@ -76,9 +79,9 @@ item.icons =
 		icon_size = 64,
 		scale = 0.5,
 	} }
-item.place_as_tile_result = { tile = "tutorial-grid", condition = { "ground-tile" } }
+item.place_as_tile_result = { tile = tutorial_grid.name, condition = { "ground-tile" } }
 
-local recipe = table.deepcopy(BaseRecipe)
+local recipe = table.deepcopy(base_recipe)
 recipe.type = "recipe"
 recipe.name = "tutorial-grid"
 recipe.ingredients = {
@@ -86,19 +89,19 @@ recipe.ingredients = {
 }
 recipe.results = { { type = "item", name = "tutorial-grid", amount = 2 } }
 
-data:extend({ item, recipe })
+data:extend({ tutorial_grid, item, recipe })
 
 for i, color_data in pairs(colors) do
 	local name = color_data.name .. "-tutorial-grid"
-	local brik = table.deepcopy(data.raw["tile"]["tutorial-grid"])
-	local recipe_items = Colors_additives[color_data.name][Active_mod_mode]
+	local brik = table.deepcopy(tutorial_grid)
+	local recipe_items = colors_additives[color_data.name][active_mod_mode]
 	local ingredient_list = { { type = "item", name = "tutorial-grid", amount = 1 } }
 	for _, item in ipairs(recipe_items) do
 		table.insert(ingredient_list, { type = item[1], name = item[2], amount = item[3] })
 	end
 
 	-- override to py ingredients
-	if Active_mod_mode == 3 then
+	if active_mod_mode == 3 then
 		ingredient_list = data.raw["tile"][color_data.name .. "-refined-concrete"].ingredients
 	end
 
@@ -107,7 +110,7 @@ for i, color_data in pairs(colors) do
 	brik.hidden = false
 	brik.order = "a[color-tutorial-grid]"
 	brik.subgroup = "py-tiles"
-	brik.layer = data.raw["tile"]["tutorial-grid"].layer + i
+	brik.layer = tutorial_grid.layer + i
 	brik.transition_merges_with_tile_line = { "concrete" }
 	brik.minable = { mining_time = 0.1, result = name }
 	brik.mined_sound = { filename = "__base__/sound/deconstruct-bricks.ogg" }
@@ -115,7 +118,7 @@ for i, color_data in pairs(colors) do
 	brik.tint = color_data.chat_color
 	brik.variants.transition = data.raw["tile"]["concrete"].variants.transition
 
-	local item = table.deepcopy(BaseItem)
+	local item = table.deepcopy(base_item)
 	item.name = name
 	item.order = "a[color-tutorial-grid]"
 	item.subgroup = "py-tiles-2"
@@ -129,7 +132,7 @@ for i, color_data in pairs(colors) do
 	}
 	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
 
-	local recipe = table.deepcopy(BaseRecipe)
+	local recipe = table.deepcopy(base_recipe)
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
@@ -141,14 +144,14 @@ end
 for i, color_data in pairs(colors) do
 	local name = color_data.name .. "-concrete"
 	local crete = table.deepcopy(data.raw["tile"]["concrete"])
-	local recipe_items = Colors_additives[color_data.name][Active_mod_mode]
+	local recipe_items = colors_additives[color_data.name][active_mod_mode]
 	local ingredient_list = { { type = "item", name = "concrete", amount = 1 } }
 	for _, item in ipairs(recipe_items) do
 		table.insert(ingredient_list, { type = item[1], name = item[2], amount = item[3] })
 	end
 
 	-- override to py ingredients
-	if Active_mod_mode == 3 then
+	if active_mod_mode == 3 then
 		ingredient_list = data.raw["tile"][color_data.name .. "-refined-concrete"].ingredients
 	end
 
@@ -164,9 +167,9 @@ for i, color_data in pairs(colors) do
 	crete.collision_mask = { layers = { ground_tile = true } }
 	crete.tint = color_data.chat_color
 
-	local item = table.deepcopy(BaseItem)
+	local item = table.deepcopy(base_item)
 	item.name = name
-	order = "a[color-crete]"
+	item.order = "a[color-crete]"
 	item.subgroup = "py-tiles-2"
 	item.icons = { {
 		icon = data.raw.item["concrete"].icon,
@@ -175,7 +178,7 @@ for i, color_data in pairs(colors) do
 	} }
 	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
 
-	local recipe = table.deepcopy(BaseRecipe)
+	local recipe = table.deepcopy(base_recipe)
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
@@ -187,14 +190,14 @@ end
 for i, color_data in pairs(colors) do
 	local name = color_data.name .. "-stone-path"
 	local brik = table.deepcopy(data.raw["tile"]["stone-path"])
-	local recipe_items = Colors_additives[color_data.name][Active_mod_mode]
+	local recipe_items = colors_additives[color_data.name][active_mod_mode]
 	local ingredient_list = { { type = "item", name = "stone-brick", amount = 1 } }
 	for _, item in ipairs(recipe_items) do
 		table.insert(ingredient_list, { type = item[1], name = item[2], amount = item[3] })
 	end
 
 	-- override to py ingredients
-	if Active_mod_mode == 3 then
+	if active_mod_mode == 3 then
 		ingredient_list = data.raw["tile"][color_data.name .. "-refined-concrete"].ingredients
 	end
 
@@ -210,7 +213,7 @@ for i, color_data in pairs(colors) do
 	brik.collision_mask = { layers = { ground_tile = true } }
 	brik.tint = color_data.chat_color
 
-	local item = table.deepcopy(BaseItem)
+	local item = table.deepcopy(base_item)
 	item.name = name
 	item.order = "a[color-stone-path]"
 	item.subgroup = "py-tiles-2"
@@ -221,7 +224,7 @@ for i, color_data in pairs(colors) do
 	} }
 	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
 
-	local recipe = table.deepcopy(BaseRecipe)
+	local recipe = table.deepcopy(base_recipe)
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list

@@ -1,14 +1,15 @@
-require("prototypes.functions.helpers")
-require("prototypes.tiles.py-aluminium")
-require("prototypes.tiles.py-iron")
-require("prototypes.tiles.recipes")
+local hex2rgb = require("prototypes.functions.helpers").hex2rgb
+local py_aluminium_tile = require("prototypes.tiles.py-aluminium")
+local py_fe_tile = require("prototypes.tiles.py-iron")
+local config = require("prototypes.tiles.recipes")
+local active_mod_mode = config.active_mod_mode
 
-local tiles = { pyAlTile, pyFeTile }
+local tiles = { py_aluminium_tile, py_fe_tile }
 local categories = { "chemistry" }
-if Active_mod_mode == 2 then
+if active_mod_mode == 2 then
 	categories = { "metallurgy" }
 end
-if Active_mod_mode == 3 then
+if active_mod_mode == 3 then
 	categories = { "electrolyzer" }
 end
 local ingredients = {
@@ -98,7 +99,7 @@ for _, t in pairs(tiles) do
 			},
 			stack_size = 10000,
 		}
-		local recipe_items = ingredients[name][Active_mod_mode]
+		local recipe_items = ingredients[name][active_mod_mode]
 		local ingredient_list = { { type = "item", name = t.name, amount = 1 } }
 		for _, item in ipairs(recipe_items) do
 			table.insert(ingredient_list, { type = item[1], name = item[2], amount = item[3] })

@@ -1,16 +1,17 @@
-require("prototypes.tiles.recipes")
+local config = require("prototypes.tiles.recipes")
+local active_mod_mode = config.active_mod_mode
 
-Refcrete = table.deepcopy(data.raw["tile"]["refined-concrete"])
-BaseTile = table.deepcopy(data.raw["tile"]["refined-concrete"])
-BaseTile.name = "py-"
-BaseTile.localised_name = { "tile-name.py-" }
-BaseTile.hidden = false
-BaseTile.order = "a[py-tyle]"
-BaseTile.subgroup = "py-tiles"
-BaseTile.layer = Refcrete.layer
-BaseTile.transition_merges_with_tile_line = { "refined-concrete" }
+local refined_concrete = table.deepcopy(data.raw["tile"]["refined-concrete"])
+local base_tile = table.deepcopy(data.raw["tile"]["refined-concrete"])
+base_tile.name = "py-"
+base_tile.localised_name = { "tile-name.py-" }
+base_tile.hidden = false
+base_tile.order = "a[py-tyle]"
+base_tile.subgroup = "py-tiles"
+base_tile.layer = refined_concrete.layer
+base_tile.transition_merges_with_tile_line = { "refined-concrete" }
 
-BaseItem = {
+local base_item = {
 	type = "item",
 	icon = "__pyindustrygraphics__/graphics/icons/py-.png",
 	subgroup = "py-tiles",
@@ -18,14 +19,14 @@ BaseItem = {
 	stack_size = 10000,
 }
 
-BaseRecipe = {
+local base_recipe = {
 	type = "recipe",
 	enabled = true,
 	energy_required = 1, -- time to craft in seconds (at crafting speed 1)
 }
 
-if Active_mod_mode ~= 3 then
-	local is_space_age_mode = Active_mod_mode == 2
+if active_mod_mode ~= 3 then
+	local is_space_age_mode = active_mod_mode == 2
 	local tileNames = {
 		{
 			"iron-oxide",
@@ -116,7 +117,7 @@ if Active_mod_mode ~= 3 then
 	for k, tile in ipairs(tileNames) do
 		local tileName = tile[1]
 		local icon = "__pyindustrygraphics__/graphics/icons/py-" .. tile[2] .. ".png"
-		local iconSize = BaseItem.icon_size
+		local iconSize = base_item.icon_size
 		if tile[2]:sub(1, 1) == "_" then
 			icon = tile[2]
 			iconSize = 1
@@ -131,7 +132,7 @@ if Active_mod_mode ~= 3 then
 		end
 
 		local sTransistions = false
-		local sTransistion = Refcrete.variants.transition
+		local sTransistion = refined_concrete.variants.transition
 		if tile[3] then
 			sTransistions = true
 			sTransistion = {
@@ -185,7 +186,7 @@ if Active_mod_mode ~= 3 then
 			}
 		end
 
-		local pyTile = table.deepcopy(BaseTile)
+		local pyTile = table.deepcopy(base_tile)
 		pyTile.name = "py-" .. tileName
 		pyTile.localised_name = { "tile-name.py-" .. tileName }
 		pyTile.order = "a[py-" .. tileName .. "-tile]"
@@ -211,7 +212,7 @@ if Active_mod_mode ~= 3 then
 		pyTile.icon_size = iconSize
 		pyTile.icon = icon
 
-		local pyItem = table.deepcopy(BaseItem)
+		local pyItem = table.deepcopy(base_item)
 		pyItem.name = "py-" .. tileName .. ""
 		pyItem.icon_size = iconSize
 		pyItem.icon = icon
@@ -220,7 +221,7 @@ if Active_mod_mode ~= 3 then
 			condition = { "ground-tile" },
 		}
 
-		local pyRecipe = table.deepcopy(BaseRecipe)
+		local pyRecipe = table.deepcopy(base_recipe)
 		pyRecipe.type = "recipe"
 		pyRecipe.name = "py-" .. tileName
 		pyRecipe.ingredients = tile[6]
@@ -234,3 +235,10 @@ if Active_mod_mode ~= 3 then
 	end
 end
 
+
+return {
+	refined_concrete = refined_concrete,
+	tile = base_tile,
+	item = base_item,
+	recipe = base_recipe,
+}

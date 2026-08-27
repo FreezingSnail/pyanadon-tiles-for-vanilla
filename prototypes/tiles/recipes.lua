@@ -1,12 +1,12 @@
-Active_mod_mode = 1
+local active_mod_mode = 1
 -- Space Age wins mixed profiles so category and ingredient choices remain one coherent set.
 if mods["space-age"] then
-	Active_mod_mode = 2
+	active_mod_mode = 2
 elseif mods["pyalternativeenergy"] then
-	Active_mod_mode = 3
+	active_mod_mode = 3
 end
 
-Colors_additives = {
+local colors_additives = {
 	["red"] = {
 		{ { "fluid", "heavy-oil", 50 } }, -- base
 		{ { "item", "yumako", 2 } }, -- spce
@@ -64,3 +64,8 @@ Colors_additives = {
 	},
 }
 
+
+return {
+	active_mod_mode = active_mod_mode,
+	colors_additives = colors_additives,
+}

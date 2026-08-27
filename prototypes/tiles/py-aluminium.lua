@@ -1,19 +1,20 @@
-require("prototypes.tiles.recipes")
+local config = require("prototypes.tiles.recipes")
+local active_mod_mode = config.active_mod_mode
 
 local refcrete = table.deepcopy(data.raw["tile"]["refined-concrete"])
-pyAlTile = table.deepcopy(data.raw["tile"]["refined-concrete"])
-pyAlTile.name = "py-aluminium"
-pyAlTile.localised_name = { "tile-name.py-aluminium" }
-pyAlTile.hidden = false
-pyAlTile.order = "a[color-aluminium-tile]"
-pyAlTile.subgroup = "py-tiles"
-pyAlTile.layer = 78 + 8
-pyAlTile.minable = {
+local py_aluminium_tile = table.deepcopy(data.raw["tile"]["refined-concrete"])
+py_aluminium_tile.name = "py-aluminium"
+py_aluminium_tile.localised_name = { "tile-name.py-aluminium" }
+py_aluminium_tile.hidden = false
+py_aluminium_tile.order = "a[color-aluminium-tile]"
+py_aluminium_tile.subgroup = "py-tiles"
+py_aluminium_tile.layer = 78 + 8
+py_aluminium_tile.minable = {
 	mining_time = 0.1,
 	result = "py-aluminium",
 }
-pyAlTile.icon = "__pyindustrygraphics__/graphics/icons/py-aluminium.png"
-pyAlTile.variants = {
+py_aluminium_tile.icon = "__pyindustrygraphics__/graphics/icons/py-aluminium.png"
+py_aluminium_tile.variants = {
 	main = {
 		{
 			picture = "__pyindustrygraphics__/graphics/tiles/py-aluminium/py-aluminium.png",
@@ -27,7 +28,7 @@ pyAlTile.variants = {
 	empty_transitions = false,
 	transition = refcrete.variants.transition,
 }
-pyAlTile.transition_merges_with_tile_line = { "refined-concrete" }
+py_aluminium_tile.transition_merges_with_tile_line = { "refined-concrete" }
 
 local item = {
 	type = "item",
@@ -44,7 +45,7 @@ local item = {
 local recipe = {
 	type = "recipe",
 	name = "py-aluminium",
-	categories = Active_mod_mode == 2 and { "metallurgy" } or { "crafting-with-fluid" },
+	categories = active_mod_mode == 2 and { "metallurgy" } or { "crafting-with-fluid" },
 	enabled = true,
 	energy_required = 1, -- time to craft in seconds (at crafting speed 1)
 	ingredients = {
@@ -53,6 +54,8 @@ local recipe = {
 	},
 	results = { { type = "item", name = "py-aluminium", amount = 1 } },
 }
-if Active_mod_mode ~= 3 then
-	data:extend({ pyAlTile, recipe, item })
+if active_mod_mode ~= 3 then
+	data:extend({ py_aluminium_tile, recipe, item })
 end
+
+return py_aluminium_tile
