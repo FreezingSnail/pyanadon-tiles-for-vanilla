@@ -23,7 +23,8 @@ local enabled_concepts = {
   "tiles.recipes",
   "tiles.base",
   "tiles.py-tints",
-  "tiles.py-limestone-tints"
+  "tiles.py-limestone-tints",
+  --"ag-crane"
 }
 
 for _, concept in ipairs(enabled_concepts) do
