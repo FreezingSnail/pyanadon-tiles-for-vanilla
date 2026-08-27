@@ -6,9 +6,8 @@
   "dependencies": [
     "base",
     "pyindustrygraphics >= 3.1.0",
-    "(?) pyindustry",
-    "(?) pyalternativeenergy",
-    "(?) space-age"
+    "? pyalternativeenergy",
+    "? space-age"
   ],
   "homepage": "https://github.com/FreezingSnail/pyanadon-tiles-for-vanilla",
   "description": "Vanilla port of pyanadon tiles with or without space age",

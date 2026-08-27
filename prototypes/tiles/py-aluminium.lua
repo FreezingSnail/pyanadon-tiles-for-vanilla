@@ -44,7 +44,7 @@ local item = {
 local recipe = {
 	type = "recipe",
 	name = "py-aluminium",
-	categories = { "metallurgy" },
+	categories = Active_mod_mode == 2 and { "metallurgy" } or { "crafting-with-fluid" },
 	enabled = true,
 	energy_required = 1, -- time to craft in seconds (at crafting speed 1)
 	ingredients = {

@@ -41,7 +41,7 @@ feRecipe.ingredients = {
 	{ type = "item", name = "steel-plate", amount = 1 },
 }
 feRecipe.results = { { type = "item", name = "py-iron", amount = 1 } }
-feRecipe.categories = { "metallurgy" }
+feRecipe.categories = Active_mod_mode == 2 and { "metallurgy" } or { "crafting-with-fluid" }
 if Active_mod_mode ~= 3 then
 	data:extend({ pyFeTile, feItem, feRecipe })
 end

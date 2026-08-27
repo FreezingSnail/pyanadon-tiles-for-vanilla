@@ -1,4 +1,5 @@
 Active_mod_mode = 1
+-- Space Age wins mixed profiles so category and ingredient choices remain one coherent set.
 if mods["space-age"] then
 	Active_mod_mode = 2
 elseif mods["pyalternativeenergy"] then

@@ -37,7 +37,7 @@ output_directory="${VALIDATION_OUTPUT_DIRECTORY:-"$repository_root/validation-ou
 mkdir -p "$output_directory"
 save_path="$output_directory/data-stage-$profile-$(date -u +%Y%m%dT%H%M%SZ)-$$.zip"
 
-arguments=(--headless --mod-directory "$FACTORIO_MOD_DIRECTORY")
+arguments=(--mod-directory "$FACTORIO_MOD_DIRECTORY")
 if [[ -n ${FACTORIO_USER_DATA_DIRECTORY:-} ]]; then
   arguments+=(--user-data-dir "$FACTORIO_USER_DATA_DIRECTORY")
 fi

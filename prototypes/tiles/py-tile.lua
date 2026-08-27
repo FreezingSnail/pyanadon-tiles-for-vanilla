@@ -28,6 +28,7 @@ BaseRecipe = {
 }
 
 if Active_mod_mode ~= 3 then
+	local is_space_age_mode = Active_mod_mode == 2
 	local tileNames = {
 		{
 			"iron-oxide",
@@ -229,6 +230,9 @@ if Active_mod_mode ~= 3 then
 		pyRecipe.ingredients = tile[6]
 		pyRecipe.results = { { type = "item", name = "py-" .. tileName .. "", amount = 1 } }
 		pyRecipe.categories = tile[7]
+		if not is_space_age_mode and (tileName == "limestone" or tileName == "steel" or tileName == "nexelit") then
+			pyRecipe.categories = { "crafting-with-fluid" }
+		end
 
 		data:extend({ pyTile, pyItem, pyRecipe })
 	end
