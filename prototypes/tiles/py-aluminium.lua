@@ -36,9 +36,10 @@ local item = {
 	icon = "__pyindustrygraphics__/graphics/icons/py-aluminium.png",
 	subgroup = "py-tiles",
 	order = "z[my-tile]",
-	place_as_tile_result = {
-		tile = "py-aluminium",
-		condition = { "ground-tile" },
+	place_as_tile = {
+		result = "py-aluminium",
+		condition_size = 1,
+		condition = { layers = { water_tile = true } },
 	},
 	stack_size = 1000,
 }

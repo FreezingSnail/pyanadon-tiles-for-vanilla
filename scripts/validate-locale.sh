@@ -91,6 +91,11 @@ expected_names=(
 	bluestone
 )
 
+expected_space_age_item_recipe_names=(
+	fulgoran-paving
+	ice-smooth
+)
+
 entry_count() {
 	awk -v section="$1" -v name="$2" '
 		$0 == "[" section "]" { in_section = 1; next }
@@ -120,7 +125,17 @@ for section in tile-name item-name recipe-name; do
 			failed=1
 		fi
 	done
+done
+
+for section in item-name recipe-name; do
+	for name in "${expected_space_age_item_recipe_names[@]}"; do
+		count=$(entry_count "$section" "$name")
+		if [[ $count != 1 ]]; then
+			printf 'expected one [%s] %s entry, found %s\n' "$section" "$name" "$count" >&2
+			failed=1
+		fi
 	done
+done
 
 for section in tile-name item-name recipe-name; do
 	if [[ $(entry_value "$section" py-asphalt) != 'Py Asphalt tile' ]]; then
@@ -133,4 +148,5 @@ if ((failed)); then
 	exit 1
 fi
 
-printf 'locale coverage passed: %d names across tile-name, item-name, recipe-name\n' "${#expected_names[@]}"
+printf 'locale coverage passed: %d shared names and %d Space Age item/recipe names\n' \
+	"${#expected_names[@]}" "${#expected_space_age_item_recipe_names[@]}"

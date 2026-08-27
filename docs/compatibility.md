@@ -2,18 +2,18 @@
 
 This mod targets Factorio 2.1.x. Its required direct dependency is `pyindustrygraphics >= 3.1.0`; generated prototypes use its assets. `pyalternativeenergy` and `space-age` are optional selectors. They use Factorio's ordered `?` dependency form, so this mod loads after either enabled selector; `pyindustry` is supplied by an enabled `pyalternativeenergy` dependency closure rather than declared independently.
 
-## Release 1.2.0 validation record
+## Release 1.3.0 validation record
 
-Release checks ran on Factorio **2.1.17** (build 87315, mac-arm64) on 27 August 2026. Each attempted profile used its own isolated mod directory; the user's `~/Library/Application Support/factorio/mods/mod-list.json` was read but never changed. The 1.2.0 archive was copied into every profile directory.
+Release checks ran on Factorio **2.1.17** (build 87315, mac-arm64) on 27 August 2026. Each profile used its own isolated mod directory plus an isolated `--config` whose `write-data` points at a temporary directory. That isolation keeps the maintainer's `~/Library/Application Support/factorio/mods/mod-list.json` unchanged and avoids contending for the user-data lock held by a running game.
 
 | Requested profile | Result | Evidence / limit |
 | --- | --- | --- |
-| `base` | Not certified | Its isolated `mod-list.json` omitted `space-age`, but the installed owned-DLC runtime still loaded `elevated-rails`, `quality`, `recycler`, and `space-age`. The command passed only as a Space Age data stage, so it is not base-only evidence. Factorio 2.1.17 exposes no CLI or configuration switch found in `--help`/`config.ini` to disable that owned content. |
-| `space-age` | **Passed** | `scripts/validate-data-stage.sh space-age` exited zero after loading the packaged archive. |
-| `py` | Not certified | The locally available complete Py closure was tagged `factorio_version: "2.0"`; Factorio 2.1.17 rejected `pyalternativeenergy`, `pyalienlife`, and all required Py packages before data stage. The attempted command exited one. It also could not be base-Py-only because the runtime forced Space Age content. |
+| `base` | **Passed** | An isolated `mod-list.json` disabling `space-age`, `elevated-rails`, `quality`, and `recycler` yields `FeatureFlag expansion = false`, and the data stage exits zero without loading `space-age`. Owned DLC can therefore be excluded, contrary to the 1.2.0 record. |
+| `space-age` | **Passed** | The same command with those mods enabled exits zero and loads `space-age` plus this mod's Space Age module. |
+| `py` | Not certified | The locally available complete Py closure is tagged `factorio_version: "2.0"`; Factorio 2.1.17 rejects `pyalternativeenergy`, `pyalienlife`, and the remaining required Py packages before the data stage. |
 | `py-space-age` | Not run | No Factorio-2.1-compatible Py closure was available; it would fail the same version gate as `py`. |
 
-The table records this machine's release evidence, not a claim that unsupported local packages reflect general mod compatibility. Re-run all profiles with a Factorio build and dependency closure appropriate to the requested profile before marking them certified.
+The table records this machine's release evidence, not a claim that unsupported local packages reflect general mod compatibility. Re-run the Py profiles with a dependency closure built for Factorio 2.1 before marking them certified.
 
 ## Supported profiles
 
@@ -41,6 +41,12 @@ Mode selection is deterministic: `space-age` is checked before `pyalternativeene
 
 Thus base-only data never emits a Space Age- or Py-only recipe category. This guarantees category validity only; mode-specific ingredient availability remains a profile dependency concern.
 
+## Space Age native tile placement
+
+When `space-age` is enabled, the mod modifies the official `space-platform-foundation`, `ice-platform`, and `foundation` items in place so their `place_as_tile` definitions use unrestricted conditions while retaining their native tile results. Official recipes remain unchanged. It also adds enabled, recyclable `fulgoran-paving` and `ice-smooth` items and recipes, using existing official Space Age item icons and valid `crafting` recipes from `stone-brick` and `ice` respectively. These two native terrain tiles intentionally become mineable, returning their matching new item.
+
+All five native tiles become foundations that allow being covered, allowing them to be placed over water and on planetary terrain. This intentionally broadens native Space Age tile behavior, including placement and coverability on their original surfaces. The module is not loaded in profiles without `space-age`; it adds no image assets. Only the two newly created items use the generated-tile startup stack-size setting.
+
 ## Prototype contract
 
 Names below describe tile, item, and recipe families unless noted otherwise. A profile must not define the same prototype name twice; a name provided by Py is acceptable where the table says the family is present.
@@ -51,8 +57,9 @@ Names below describe tile, item, and recipe families unless noted otherwise. A p
 | Standalone port tiles: `py-iron-oxide`, `py-limestone`, `py-steel`, `py-nexelit`, `py-asphalt`, `py-coal-tile`, `py-quartz`, `py-aluminium`, `py-iron` | Present | Present | Absent | Present |
 | Metal-tint tiles: `py-aluminium-*`, `py-iron-*`, `py-limestone-*` for molybdenum, copper, nickel, zinc, lead, niobium, tin, titanium | Present | Present | Present | Present |
 | `bluestone` | Present | Present | Present | Present |
+| Space Age native placement: modified `space-platform-foundation`, `ice-platform`, `foundation`; added `fulgoran-paving`, `ice-smooth` items and recipes | Absent | Present | Absent | Present |
 
-Generated items explicitly use `place_as_tile_result` with the `ground-tile` condition. Generated templates are deep-copied before per-variant mutation. A profile is certified only when its exact data-stage smoke test passes.
+Existing generated items explicitly use Factorio 2.1's `place_as_tile.result` convention with the documented water-tile condition. Space Age native placement uses an unrestricted `place_as_tile` condition. Generated templates are deep-copied before per-variant mutation. A profile is certified only when its exact data-stage smoke test passes.
 
 ## Startup settings
 
@@ -99,4 +106,4 @@ scripts/validate-data-stage.sh py-space-age
 
 The script uses `--mod-directory` and `--create`; it does not pass the obsolete `--headless` flag or unsupported `--user-data-dir` flag. `--create` starts Factorio noninteractively, creates a new map with default map-generation settings, saves it to the supplied path, and exits. Startup loads each enabled mod through the data stage, so a nonzero exit status is a failed smoke test. A successful command is necessary but does not replace in-game recipe-visibility or tile-placement checks.
 
-For an owned-DLC installation, inspect Factorio output: if it loads official Space Age mods despite an isolated base-only `mod-list.json`, use a non-Space-Age Factorio installation to certify `base` or `py`.
+For an owned-DLC installation, pass an isolated `--config` whose `[path]` section sets `read-data=__PATH__executable__/../data` and a temporary `write-data`. With `space-age`, `elevated-rails`, `quality`, and `recycler` disabled in the profile's `mod-list.json`, Factorio reports `FeatureFlag expansion = false`, which certifies a genuine base-only load. The separate `write-data` directory also lets the smoke test run while the game is open.

@@ -29,9 +29,10 @@ py_fe_tile.icon = "__pyindustrygraphics__/graphics/icons/py-iron.png"
 local feItem = table.deepcopy(tile_templates.item)
 feItem.name = "py-iron"
 feItem.icon = "__pyindustrygraphics__/graphics/icons/py-iron.png"
-feItem.place_as_tile_result = {
-	tile = "py-iron",
-	condition = { "ground-tile" },
+feItem.place_as_tile = {
+	result = "py-iron",
+	condition_size = 1,
+	condition = { layers = { water_tile = true } },
 }
 
 local feRecipe = table.deepcopy(tile_templates.recipe)

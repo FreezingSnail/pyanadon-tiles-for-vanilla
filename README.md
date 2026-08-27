@@ -2,11 +2,11 @@
 
 Vanilla port of pyanadon tiles, with Space Age-aware recipes where the official expansion is enabled. Includes additional tints of base and Py tiles.
 
-## 1.2.0 release
+## 1.3.0 release
 
-This release adds startup stack-size settings, explicit tile placement data, profile-aware recipe categories, and isolated generated prototype state. It targets Factorio 2.1.x and requires `pyindustrygraphics >= 3.1.0`.
+This release adds Space Age-only Fulgoran paving and smooth ice tiles with craftable items and multi-ingredient recipes, and lets the Space Age foundation, ice platform, and space platform foundation items be placed on any surface. It also fixes generated tile items using an unsupported placement field, which had prevented tiles from being placed at all, and fixes base-profile recipes that referenced Space Age fluids and ores. It targets Factorio 2.1.x and requires `pyindustrygraphics >= 3.1.0`.
 
-Factorio 2.1.17 release validation passed for the Space Age profile using an isolated mod directory and the packaged archive. The installed 2.1.17 runtime always enabled owned Space Age content, so it could not certify a genuine base-only profile. The locally installed Py dependency set declares Factorio 2.0 and was rejected by 2.1.17 before its data stage; neither Py profile is certified by this release run. These are environment limits, not passed profiles.
+Factorio 2.1.17 validation passes for both the base-only and Space Age profiles using isolated mod directories and an isolated write-data configuration. The locally installed Py dependency set declares Factorio 2.0 and is rejected by 2.1.17 before its data stage, so neither Py profile is certified by this release run.
 
 ## Startup settings
 

@@ -30,3 +30,7 @@ local enabled_concepts = {
 for _, concept in ipairs(enabled_concepts) do
     require("prototypes." .. concept)
 end
+
+if mods["space-age"] then
+    require("prototypes.tiles.space-age")
+end

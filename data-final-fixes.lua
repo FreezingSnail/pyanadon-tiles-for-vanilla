@@ -80,6 +80,17 @@ local generated_tile_items = {
 	"bluestone",
 }
 
+if mods["space-age"] then
+	local space_age_generated_tile_items = {
+		"fulgoran-paving",
+		"ice-smooth",
+	}
+
+	for _, name in ipairs(space_age_generated_tile_items) do
+		table.insert(generated_tile_items, name)
+	end
+end
+
 if not (mods["pyalternativeenergy"] and not mods["space-age"]) then
 	local profile_generated_tile_items = {
 		"red-refined-concrete",

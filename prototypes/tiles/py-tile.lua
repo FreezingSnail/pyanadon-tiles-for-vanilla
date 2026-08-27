@@ -27,6 +27,20 @@ local base_recipe = {
 
 if active_mod_mode ~= 3 then
 	local is_space_age_mode = active_mod_mode == 2
+	local base_mode_ingredients = {
+		steel = {
+			{ type = "fluid", name = "water", amount = 50 },
+			{ type = "item", name = "steel-plate", amount = 5 },
+		},
+		nexelit = {
+			{ type = "fluid", name = "lubricant", amount = 50 },
+			{ type = "item", name = "electronic-circuit", amount = 5 },
+		},
+		quartz = {
+			{ type = "fluid", name = "water", amount = 50 },
+			{ type = "item", name = "stone", amount = 5 },
+		},
+	}
 	local tileNames = {
 		{
 			"iron-oxide",
@@ -216,9 +230,10 @@ if active_mod_mode ~= 3 then
 		pyItem.name = "py-" .. tileName .. ""
 		pyItem.icon_size = iconSize
 		pyItem.icon = icon
-		pyItem.place_as_tile_result = {
-			tile = "py-" .. tileName,
-			condition = { "ground-tile" },
+		pyItem.place_as_tile = {
+			result = "py-" .. tileName,
+			condition_size = 1,
+			condition = { layers = { water_tile = true } },
 		}
 
 		local pyRecipe = table.deepcopy(base_recipe)
@@ -227,8 +242,16 @@ if active_mod_mode ~= 3 then
 		pyRecipe.ingredients = tile[6]
 		pyRecipe.results = { { type = "item", name = "py-" .. tileName .. "", amount = 1 } }
 		pyRecipe.categories = tile[7]
-		if not is_space_age_mode and (tileName == "limestone" or tileName == "steel" or tileName == "nexelit") then
-			pyRecipe.categories = { "crafting-with-fluid" }
+		if not is_space_age_mode then
+			-- Space Age supplies molten-iron, fluoroketone-cold, and calcite, so base profiles
+			-- need substitutes for the tiles whose recipes consume them.
+			local base_ingredients = base_mode_ingredients[tileName]
+			if base_ingredients then
+				pyRecipe.ingredients = base_ingredients
+			end
+			if tileName == "limestone" or tileName == "steel" or tileName == "nexelit" then
+				pyRecipe.categories = { "crafting-with-fluid" }
+			end
 		end
 
 		data:extend({ pyTile, pyItem, pyRecipe })

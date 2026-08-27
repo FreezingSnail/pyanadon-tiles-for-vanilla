@@ -5,6 +5,17 @@ local tile_templates = require("prototypes.tiles.py-tile")
 local base_item = tile_templates.item
 local base_recipe = tile_templates.recipe
 
+-- Tinting additives include fluids in some profiles, and the default 'crafting'
+-- category rejects fluid ingredients.
+local function recipe_categories_for(ingredient_list)
+	for _, ingredient in ipairs(ingredient_list) do
+		if ingredient.type == "fluid" then
+			return { "crafting-with-fluid" }
+		end
+	end
+	return { "crafting" }
+end
+
 local colors = {
 	{ name = "red", chat_color = { r = 1.000, g = 0.266, b = 0.241 } },
 	{ name = "green", chat_color = { r = 0.173, g = 0.824, b = 0.250 } },
@@ -46,12 +57,13 @@ if active_mod_mode ~= 3 then
 				icon_size = 64,
 			},
 		}
-		item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
+		item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
 
 		local recipe = table.deepcopy(base_recipe)
 		recipe.type = "recipe"
 		recipe.name = name
 		recipe.ingredients = ingredient_list
+		recipe.categories = recipe_categories_for(ingredient_list)
 		recipe.results = { { type = "item", name = name, amount = 2 } }
 
 		data:extend({ item, recipe })
@@ -79,7 +91,7 @@ item.icons =
 		icon_size = 64,
 		scale = 0.5,
 	} }
-item.place_as_tile_result = { tile = tutorial_grid.name, condition = { "ground-tile" } }
+item.place_as_tile = { result = tutorial_grid.name, condition_size = 1, condition = { layers = { water_tile = true } } }
 
 local recipe = table.deepcopy(base_recipe)
 recipe.type = "recipe"
@@ -130,12 +142,13 @@ for i, color_data in pairs(colors) do
 			scale = 1,
 		},
 	}
-	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
+	item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
 
 	local recipe = table.deepcopy(base_recipe)
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
+	recipe.categories = recipe_categories_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 
 	data:extend({ brik, item, recipe })
@@ -176,12 +189,13 @@ for i, color_data in pairs(colors) do
 		tint = color_data.chat_color,
 		icon_size = 64,
 	} }
-	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
+	item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
 
 	local recipe = table.deepcopy(base_recipe)
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
+	recipe.categories = recipe_categories_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 
 	data:extend({ crete, item, recipe })
@@ -222,12 +236,13 @@ for i, color_data in pairs(colors) do
 		tint = color_data.chat_color,
 		icon_size = 64,
 	} }
-	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
+	item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
 
 	local recipe = table.deepcopy(base_recipe)
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
+	recipe.categories = recipe_categories_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 	recipe.allow_recycling = false
 

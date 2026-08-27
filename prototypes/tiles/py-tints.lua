@@ -93,9 +93,10 @@ for _, t in pairs(tiles) do
 			},
 			subgroup = "py-tiles",
 			order = "z[py-tile]",
-			place_as_tile_result = {
-				tile = t.name .. "-" .. name,
-				condition = { "ground-tile" },
+			place_as_tile = {
+				result = t.name .. "-" .. name,
+				condition_size = 1,
+				condition = { layers = { water_tile = true } },
 			},
 			stack_size = 10000,
 		}
