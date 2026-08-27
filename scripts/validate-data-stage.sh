@@ -38,9 +38,6 @@ mkdir -p "$output_directory"
 save_path="$output_directory/data-stage-$profile-$(date -u +%Y%m%dT%H%M%SZ)-$$.zip"
 
 arguments=(--mod-directory "$FACTORIO_MOD_DIRECTORY")
-if [[ -n ${FACTORIO_USER_DATA_DIRECTORY:-} ]]; then
-  arguments+=(--user-data-dir "$FACTORIO_USER_DATA_DIRECTORY")
-fi
 
 printf 'data-stage profile: %s\n' "$profile"
 printf 'mod directory: %s\n' "$FACTORIO_MOD_DIRECTORY"
