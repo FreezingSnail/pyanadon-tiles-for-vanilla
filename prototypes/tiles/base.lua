@@ -42,7 +42,7 @@ if Active_mod_mode ~= 3 then
 				icon_size = 64,
 			},
 		}
-		item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
+		item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
 
 		local recipe = table.deepcopy(BaseRecipe)
 		recipe.type = "recipe"
@@ -76,7 +76,7 @@ item.icons =
 		icon_size = 64,
 		scale = 0.5,
 	} }
-item.place_as_tile = { result = "tutorial-grid", condition_size = 1, condition = { layers = { water_tile = true } } }
+item.place_as_tile_result = { tile = "tutorial-grid", condition = { "ground-tile" } }
 
 local recipe = table.deepcopy(BaseRecipe)
 recipe.type = "recipe"
@@ -127,7 +127,7 @@ for i, color_data in pairs(colors) do
 			scale = 1,
 		},
 	}
-	item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
+	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
 
 	local recipe = table.deepcopy(BaseRecipe)
 	recipe.type = "recipe"
@@ -173,7 +173,7 @@ for i, color_data in pairs(colors) do
 		tint = color_data.chat_color,
 		icon_size = 64,
 	} }
-	item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
+	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
 
 	local recipe = table.deepcopy(BaseRecipe)
 	recipe.type = "recipe"
@@ -219,7 +219,7 @@ for i, color_data in pairs(colors) do
 		tint = color_data.chat_color,
 		icon_size = 64,
 	} }
-	item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
+	item.place_as_tile_result = { tile = name, condition = { "ground-tile" } }
 
 	local recipe = table.deepcopy(BaseRecipe)
 	recipe.type = "recipe"

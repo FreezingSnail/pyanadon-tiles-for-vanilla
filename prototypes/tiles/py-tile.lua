@@ -15,9 +15,6 @@ BaseItem = {
 	icon = "__pyindustrygraphics__/graphics/icons/py-.png",
 	subgroup = "py-tiles",
 	order = "z[py-tile]",
-	place_as_tile_result = {
-		condition = { "ground-tile" },
-	},
 	stack_size = 10000,
 }
 
@@ -218,10 +215,9 @@ if Active_mod_mode ~= 3 then
 		pyItem.name = "py-" .. tileName .. ""
 		pyItem.icon_size = iconSize
 		pyItem.icon = icon
-		pyItem.place_as_tile = {
-			result = "py-" .. tileName,
-			condition_size = 1,
-			condition = { layers = { water_tile = true } },
+		pyItem.place_as_tile_result = {
+			tile = "py-" .. tileName,
+			condition = { "ground-tile" },
 		}
 
 		local pyRecipe = table.deepcopy(BaseRecipe)
