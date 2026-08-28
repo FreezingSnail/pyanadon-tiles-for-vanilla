@@ -3,12 +3,12 @@ local config = require("prototypes.tiles.recipes")
 local active_mod_mode = config.active_mod_mode
 
 local refcrete = table.deepcopy(data.raw["tile"]["refined-concrete"])
-local categories = { "chemistry" }
+local category = { "chemistry" }
 if active_mod_mode == 2 then
-	categories = { "organic" }
+	category = { "organic" }
 end
 if active_mod_mode == 3 then
-	categories = { "electrolyzer" }
+	category = { "electrolyzer" }
 end
 
 local ingredients = {
@@ -129,7 +129,7 @@ for _, pair in pairs(metal_tints) do
 	local recipe = {
 		type = "recipe",
 		name = t.name .. "-" .. name .. "-recipe",
-		categories = categories,
+		category = category,
 		localised_name = { "recipe-name." .. tile.name },
 		enabled = true,
 		energy_required = 1, -- time to craft in seconds (at crafting speed 1)
@@ -183,7 +183,7 @@ end
 local recipe = {
 	type = "recipe",
 	name = tile.name .. "-recipe",
-	categories = categories,
+	category = category,
 	localised_name = { "recipe-name." .. tile.name },
 	enabled = true,
 	energy_required = 1, -- time to craft in seconds (at crafting speed 1)

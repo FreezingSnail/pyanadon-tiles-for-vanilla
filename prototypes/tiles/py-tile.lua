@@ -52,7 +52,7 @@ if active_mod_mode ~= 3 then
 				{ type = "item", name = "pipe", amount = 5 },
 				{ type = "item", name = "iron-plate", amount = 5 },
 			},
-			{ "advanced-crafting" },
+			"advanced-crafting",
 		},
 		{
 			"limestone",
@@ -64,7 +64,7 @@ if active_mod_mode ~= 3 then
 				{ type = "fluid", name = "water", amount = 50 },
 				{ type = "item", name = "stone", amount = 5 },
 			},
-			{ "organic" },
+			"organic",
 		},
 		{
 			"steel",
@@ -76,7 +76,7 @@ if active_mod_mode ~= 3 then
 				{ type = "fluid", name = "molten-iron", amount = 50 },
 				{ type = "item", name = "steel-plate", amount = 5 },
 			},
-			{ "metallurgy" },
+			"metallurgy",
 		},
 		{
 			"nexelit",
@@ -88,7 +88,7 @@ if active_mod_mode ~= 3 then
 				{ type = "fluid", name = "fluoroketone-cold", amount = 50 },
 				{ type = "item", name = "electronic-circuit", amount = 5 },
 			},
-			{ "electromagnetics" },
+			"electromagnetics",
 		},
 		{
 			"asphalt",
@@ -100,7 +100,7 @@ if active_mod_mode ~= 3 then
 				{ type = "fluid", name = "crude-oil", amount = 50 },
 				{ type = "item", name = "stone", amount = 5 },
 			},
-			{ "oil-processing" },
+			"oil-processing",
 		},
 		{
 			"coal-tile",
@@ -112,7 +112,7 @@ if active_mod_mode ~= 3 then
 				{ type = "fluid", name = "crude-oil", amount = 50 },
 				{ type = "item", name = "coal", amount = 5 },
 			},
-			{ "chemistry" },
+			"chemistry",
 		},
 		{
 			"quartz",
@@ -124,7 +124,7 @@ if active_mod_mode ~= 3 then
 				{ type = "fluid", name = "water", amount = 50 },
 				{ type = "item", name = "calcite", amount = 5 },
 			},
-			{ "advanced-crafting" },
+			"advanced-crafting",
 		},
 	}
 
@@ -241,7 +241,7 @@ if active_mod_mode ~= 3 then
 		pyRecipe.name = "py-" .. tileName
 		pyRecipe.ingredients = tile[6]
 		pyRecipe.results = { { type = "item", name = "py-" .. tileName .. "", amount = 1 } }
-		pyRecipe.categories = tile[7]
+		pyRecipe.category = tile[7]
 		if not is_space_age_mode then
 			-- Space Age supplies molten-iron, fluoroketone-cold, and calcite, so base profiles
 			-- need substitutes for the tiles whose recipes consume them.
@@ -250,7 +250,7 @@ if active_mod_mode ~= 3 then
 				pyRecipe.ingredients = base_ingredients
 			end
 			if tileName == "limestone" or tileName == "steel" or tileName == "nexelit" then
-				pyRecipe.categories = { "crafting-with-fluid" }
+				pyRecipe.category = "crafting-with-fluid"
 			end
 		end
 

@@ -45,13 +45,13 @@ local generated_tiles = {
 	},
 }
 
-local function recipe_categories_for(ingredient_list)
+local function recipe_category_for(ingredient_list)
 	for _, ingredient in ipairs(ingredient_list) do
 		if ingredient.type == "fluid" then
-			return { "crafting-with-fluid" }
+			return "crafting-with-fluid"
 		end
 	end
-	return { "crafting" }
+	return "crafting"
 end
 
 for _, definition in ipairs(generated_tiles) do
@@ -78,7 +78,7 @@ for _, definition in ipairs(generated_tiles) do
 		enabled = true,
 		allow_recycling = true,
 		energy_required = definition.energy_required,
-		categories = recipe_categories_for(definition.ingredients),
+		category = recipe_category_for(definition.ingredients),
 		ingredients = definition.ingredients,
 		results = { { type = "item", name = name, amount = definition.result_amount } },
 	}

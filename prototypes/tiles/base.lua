@@ -7,13 +7,13 @@ local base_recipe = tile_templates.recipe
 
 -- Tinting additives include fluids in some profiles, and the default 'crafting'
 -- category rejects fluid ingredients.
-local function recipe_categories_for(ingredient_list)
+local function recipe_category_for(ingredient_list)
 	for _, ingredient in ipairs(ingredient_list) do
 		if ingredient.type == "fluid" then
-			return { "crafting-with-fluid" }
+			return "crafting-with-fluid"
 		end
 	end
-	return { "crafting" }
+	return "crafting"
 end
 
 local colors = {
@@ -63,7 +63,7 @@ if active_mod_mode ~= 3 then
 		recipe.type = "recipe"
 		recipe.name = name
 		recipe.ingredients = ingredient_list
-		recipe.categories = recipe_categories_for(ingredient_list)
+		recipe.category = recipe_category_for(ingredient_list)
 		recipe.results = { { type = "item", name = name, amount = 2 } }
 
 		data:extend({ item, recipe })
@@ -148,7 +148,7 @@ for i, color_data in pairs(colors) do
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
-	recipe.categories = recipe_categories_for(ingredient_list)
+	recipe.category = recipe_category_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 
 	data:extend({ brik, item, recipe })
@@ -195,7 +195,7 @@ for i, color_data in pairs(colors) do
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
-	recipe.categories = recipe_categories_for(ingredient_list)
+	recipe.category = recipe_category_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 
 	data:extend({ crete, item, recipe })
@@ -242,7 +242,7 @@ for i, color_data in pairs(colors) do
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
-	recipe.categories = recipe_categories_for(ingredient_list)
+	recipe.category = recipe_category_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 	recipe.allow_recycling = false
 
