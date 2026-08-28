@@ -5,12 +5,12 @@ local config = require("prototypes.tiles.recipes")
 local active_mod_mode = config.active_mod_mode
 
 local tiles = { py_aluminium_tile, py_fe_tile }
-local category = { "chemistry" }
+local category = "chemistry"
 if active_mod_mode == 2 then
-	category = { "metallurgy" }
+	category = "metallurgy"
 end
 if active_mod_mode == 3 then
-	category = { "electrolyzer" }
+	category = "electrolyzer"
 end
 local ingredients = {
 	["molybdenum"] = {

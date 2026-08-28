@@ -3,12 +3,12 @@ local config = require("prototypes.tiles.recipes")
 local active_mod_mode = config.active_mod_mode
 
 local refcrete = table.deepcopy(data.raw["tile"]["refined-concrete"])
-local category = { "chemistry" }
+local category = "chemistry"
 if active_mod_mode == 2 then
-	category = { "organic" }
+	category = "organic"
 end
 if active_mod_mode == 3 then
-	category = { "electrolyzer" }
+	category = "electrolyzer"
 end
 
 local ingredients = {
