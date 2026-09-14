@@ -22,7 +22,7 @@ Machine labels: `crafting` / `advanced-crafting`: assembler. `crafting-with-flui
 
 Colours: red, green, blue, orange, yellow, pink, purple, black, brown, cyan, acid.
 
-Base / SA: add profile colour input below to base item. Use `crafting-with-fluid` for fluid input; otherwise `crafting`. Py: existing coloured-refined-concrete inputs for all four families.
+Base / SA: add profile colour input below to base item. Use `crafting-with-fluid` for fluid input; otherwise `crafting`. Py: `mixer`, with the same dyes pyindustry uses for coloured refined concrete (`*-refined-concrete` itself comes from pyindustry in the Py profile).
 
 | Family | Recipe | Output |
 | --- | --- | ---: |
@@ -32,16 +32,16 @@ Base / SA: add profile colour input below to base item. Use `crafting-with-fluid
 | `*-concrete` | 1 concrete + colour input | 1 |
 | `*-stone-path` | 1 stone brick + colour input | 1 |
 
-| Colour | Base input | SA input |
-| --- | --- | --- |
-| Red | 50 heavy oil | 2 yumako |
-| Green | 50 lubricant | 2 spoilage |
-| Blue / orange / yellow | 2 iron ore / 2 copper ore / 2 sulfur | same |
-| Pink | 50 heavy oil + 2 plastic bars | 2 holmium ore |
-| Purple | 50 petroleum gas | 2 tungsten ore |
-| Black / brown | 2 coal / 2 wood | 2 carbon / 2 wood |
-| Cyan | 50 lubricant + 2 iron ore | 2 lithium |
-| Acid | 2 uranium ore | same |
+| Colour | Base input | SA input | Py dye |
+| --- | --- | --- | --- |
+| Red | 50 heavy oil | 2 yumako | 5 blood |
+| Green | 50 lubricant | 2 spoilage | 1 guar |
+| Blue / orange / yellow | 2 iron ore / 2 copper ore / 2 sulfur | same | 1 moondrop / 1 fawogae substrate / 1 ralesia |
+| Pink | 50 heavy oil + 2 plastic bars | 2 holmium ore | 1 Ti rejects |
+| Purple | 50 petroleum gas | 2 tungsten ore | 2 vpulp3 |
+| Black / brown | 2 coal / 2 wood | 2 carbon / 2 wood | 1 carbon black / 1 used comb |
+| Cyan | 50 lubricant + 2 iron ore | 2 lithium | 4 cyanic acid |
+| Acid | 2 uranium ore | same | 4 acetic acid |
 
 ### Port tiles
 
@@ -82,7 +82,7 @@ Each metal: `1 py-aluminium` **or** `1 py-iron` + metal input → `2` matching m
 | --- | --- | ---: |
 | Fulgoran paving | Fluid-capable assembler: 5 concrete + 5 stone brick + 1 holmium plate + 20 heavy oil | 4 |
 | Smooth ice | Fluid-capable assembler: 2 ice platforms + 10 ice + 100 ammonia | 2 |
-| Foundation, ice platform, space platform foundation | Vanilla recipe unchanged. Placement allowed on any surface. | unchanged |
+| Foundation, ice platform, space platform foundation | Vanilla recipe unchanged. Placement allowed on every loaded tile. | unchanged |
 
 ## Startup settings
 

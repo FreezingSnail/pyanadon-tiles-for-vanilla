@@ -1,17 +1,12 @@
--- Placement without layer restrictions, so these tiles can be placed on any surface.
-local function unrestricted_placement(tile_name)
-	return {
-		result = tile_name,
-		condition_size = 1,
-		condition = { layers = {} },
-	}
+-- Construct generated native-tile items from their source prototypes. Placement becomes
+-- unrestricted in data-final-fixes, after planet mods finish registering tiles.
+local function placement_from(item_source, tile_name)
+	local placement = table.deepcopy(data.raw.item[item_source].place_as_tile)
+	placement.result = tile_name
+	return placement
 end
 
-for _, name in ipairs({ "space-platform-foundation", "ice-platform", "foundation" }) do
-	data.raw.item[name].place_as_tile = unrestricted_placement(name)
-end
-
-for _, name in ipairs({ "fulgoran-paving", "ice-smooth", "space-platform-foundation", "ice-platform", "foundation" }) do
+for _, name in ipairs({ "fulgoran-paving", "ice-smooth" }) do
 	local tile = data.raw.tile[name]
 	tile.is_foundation = true
 	tile.allows_being_covered = true
@@ -69,7 +64,7 @@ for _, definition in ipairs(generated_tiles) do
 	item.hidden = false
 	item.hidden_in_factoriopedia = false
 	item.factoriopedia_alternative = nil
-	item.place_as_tile = unrestricted_placement(name)
+	item.place_as_tile = placement_from(definition.item_source, name)
 
 	local recipe = {
 		type = "recipe",

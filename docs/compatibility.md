@@ -43,9 +43,9 @@ Thus base-only data never emits a Space Age- or Py-only recipe category. This gu
 
 ## Space Age native tile placement
 
-When `space-age` is enabled, the mod modifies the official `space-platform-foundation`, `ice-platform`, and `foundation` items in place so their `place_as_tile` definitions use unrestricted conditions while retaining their native tile results. Official recipes remain unchanged. It also adds enabled, recyclable `fulgoran-paving` and `ice-smooth` items and recipes, using existing official Space Age item icons and valid `crafting` recipes from `stone-brick` and `ice` respectively. These two native terrain tiles intentionally become mineable, returning their matching new item.
+When `space-age` is enabled, the mod leaves official `space-platform-foundation`, `ice-platform`, and `foundation` items and tiles intact until `data-final-fixes`, allowing native and planet-mod placement extensions to load first. It adds enabled, recyclable `fulgoran-paving` and `ice-smooth` items and recipes, using existing official Space Age item icons and valid `crafting` recipes from `stone-brick` and `ice` respectively. These two native terrain tiles intentionally become mineable, returning their matching new item.
 
-All five native tiles become foundations that allow being covered, allowing them to be placed over water and on planetary terrain. This intentionally broadens native Space Age tile behavior, including placement and coverability on their original surfaces. The module is not loaded in profiles without `space-age`; it adds no image assets. Only the two newly created items use the generated-tile startup stack-size setting.
+At `data-final-fixes`, the five native Space Age tile items—foundation, ice platform, space platform foundation, Fulgoran paving, and smooth ice—receive a `tile_condition` whitelist of every loaded tile prototype. This intentionally permits placement on every loaded tile while retaining mod-added prototypes; Moshine's `moshine-lava` is included because it exists before this phase. Only the two generated tiles become coverable foundations. The module is not loaded in profiles without `space-age`; it adds no image assets. Only the two newly created items use the generated-tile startup stack-size setting.
 
 ## Prototype contract
 
@@ -57,9 +57,9 @@ Names below describe tile, item, and recipe families unless noted otherwise. A p
 | Standalone port tiles: `py-iron-oxide`, `py-limestone`, `py-steel`, `py-nexelit`, `py-asphalt`, `py-coal-tile`, `py-quartz`, `py-aluminium`, `py-iron` | Present | Present | Absent | Present |
 | Metal-tint tiles: `py-aluminium-*`, `py-iron-*`, `py-limestone-*` for molybdenum, copper, nickel, zinc, lead, niobium, tin, titanium | Present | Present | Present | Present |
 | `bluestone` | Present | Present | Present | Present |
-| Space Age native placement: modified `space-platform-foundation`, `ice-platform`, `foundation`; added `fulgoran-paving`, `ice-smooth` items and recipes | Absent | Present | Absent | Present |
+| Space Age native placement: foundation, ice platform, space platform foundation, Fulgoran paving, smooth ice allow every loaded tile; adds Fulgoran paving and smooth ice items/recipes | Absent | Present | Absent | Present |
 
-Existing generated items explicitly use Factorio 2.1's `place_as_tile.result` convention with the documented water-tile condition. Space Age native placement uses an unrestricted `place_as_tile` condition. Generated templates are deep-copied before per-variant mutation. A profile is certified only when its exact data-stage smoke test passes.
+Existing generated items explicitly use Factorio 2.1's `place_as_tile.result` convention with the documented water-tile condition. At `data-final-fixes`, the five Space Age native tile items receive a sorted whitelist of every loaded tile prototype, so unrestricted placement includes planet-mod tiles rather than excluding them through replaced conditions. Generated templates are deep-copied before per-variant mutation. A profile is certified only when its exact data-stage smoke test passes.
 
 ## Startup settings
 

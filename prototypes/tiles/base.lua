@@ -8,13 +8,20 @@ local base_recipe = tile_templates.recipe
 -- Tinting additives include fluids in some profiles, and the default 'crafting'
 -- category rejects fluid ingredients.
 local function recipe_categories_for(ingredient_list)
-	for _, ingredient in ipairs(ingredient_list) do
+	for _, ingredient in ipairs(ingredient_list or {}) do
 		if ingredient.type == "fluid" then
 			return { "crafting-with-fluid" }
 		end
 	end
 	return { "crafting" }
 end
+
+-- Py profile: coloured refined concrete comes from pyindustry, whose recipes are created in
+-- pyindustry's data-updates stage, i.e. after every mod's data.lua. Reading them here is
+-- impossible regardless of dependency order, so the Py dyes are mirrored in recipes.lua and
+-- crafted in Py's own `mixer`.
+local py_recipe_categories = { "mixer" }
+
 
 local colors = {
 	{ name = "red", chat_color = { r = 1.000, g = 0.266, b = 0.241 } },
@@ -112,9 +119,10 @@ for i, color_data in pairs(colors) do
 		table.insert(ingredient_list, { type = item[1], name = item[2], amount = item[3] })
 	end
 
-	-- override to py ingredients
+	-- Py crafts colour tints in the mixer
+	local py_categories
 	if active_mod_mode == 3 then
-		ingredient_list = data.raw["tile"][color_data.name .. "-refined-concrete"].ingredients
+		py_categories = py_recipe_categories
 	end
 
 	brik.name = name
@@ -139,7 +147,7 @@ for i, color_data in pairs(colors) do
 			icon = "__base__/graphics/terrain/tutorial-grid/tutorial-grid1.png",
 			tint = color_data.chat_color,
 			icon_size = 64,
-			scale = 1,
+			scale = 0.5,
 		},
 	}
 	item.place_as_tile = { result = name, condition_size = 1, condition = { layers = { water_tile = true } } }
@@ -148,7 +156,7 @@ for i, color_data in pairs(colors) do
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
-	recipe.categories = recipe_categories_for(ingredient_list)
+	recipe.categories = py_categories or recipe_categories_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 
 	data:extend({ brik, item, recipe })
@@ -163,9 +171,10 @@ for i, color_data in pairs(colors) do
 		table.insert(ingredient_list, { type = item[1], name = item[2], amount = item[3] })
 	end
 
-	-- override to py ingredients
+	-- Py crafts colour tints in the mixer
+	local py_categories
 	if active_mod_mode == 3 then
-		ingredient_list = data.raw["tile"][color_data.name .. "-refined-concrete"].ingredients
+		py_categories = py_recipe_categories
 	end
 
 	crete.name = color_data.name .. "-concrete"
@@ -195,7 +204,7 @@ for i, color_data in pairs(colors) do
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
-	recipe.categories = recipe_categories_for(ingredient_list)
+	recipe.categories = py_categories or recipe_categories_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 
 	data:extend({ crete, item, recipe })
@@ -210,9 +219,10 @@ for i, color_data in pairs(colors) do
 		table.insert(ingredient_list, { type = item[1], name = item[2], amount = item[3] })
 	end
 
-	-- override to py ingredients
+	-- Py crafts colour tints in the mixer
+	local py_categories
 	if active_mod_mode == 3 then
-		ingredient_list = data.raw["tile"][color_data.name .. "-refined-concrete"].ingredients
+		py_categories = py_recipe_categories
 	end
 
 	brik.name = name
@@ -242,7 +252,7 @@ for i, color_data in pairs(colors) do
 	recipe.type = "recipe"
 	recipe.name = name
 	recipe.ingredients = ingredient_list
-	recipe.categories = recipe_categories_for(ingredient_list)
+	recipe.categories = py_categories or recipe_categories_for(ingredient_list)
 	recipe.results = { { type = "item", name = name, amount = 1 } }
 	recipe.allow_recycling = false
 

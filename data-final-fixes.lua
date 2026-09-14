@@ -126,3 +126,24 @@ for _, name in ipairs(generated_tile_items) do
 		item.stack_size = stack_sizes.generated_tiles
 	end
 end
+
+-- Planet mods can extend native placement during data-updates. Wait until final fixes, then
+-- whitelist every loaded tile instead of replacing their placement definitions earlier.
+if mods["space-age"] then
+	local tile_names = {}
+	for name in pairs(data.raw.tile) do
+		table.insert(tile_names, name)
+	end
+	table.sort(tile_names)
+
+	for _, name in ipairs({ "foundation", "ice-platform", "space-platform-foundation", "fulgoran-paving", "ice-smooth" }) do
+		local item = data.raw.item[name]
+		if item and item.place_as_tile then
+			local placement = item.place_as_tile
+			placement.condition_size = 1
+			placement.condition = { layers = {} }
+			placement.invert = nil
+			placement.tile_condition = table.deepcopy(tile_names)
+		end
+	end
+end

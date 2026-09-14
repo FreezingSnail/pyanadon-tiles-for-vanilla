@@ -1,3 +1,12 @@
+Version: 2.1.0
+Date: 14.9.2026
+  Minor Features:
+    - Permit foundation, ice platform, space platform foundation, Fulgoran paving, and smooth ice placement on every tile loaded before this mod's final-fixes stage.
+    - Add Py-profile mixer recipes for coloured tutorial-grid, concrete, and stone-path tiles using pyindustry dyes.
+  Bugfixes:
+    - Preserve Space Age lava, oil-ocean, and planet-mod tile placement when enabling unrestricted native tile placement.
+    - Match coloured tutorial-grid alt-mode icon scale to the standard tutorial grid.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.0
 Date: 28.8.2026
   Changes:
