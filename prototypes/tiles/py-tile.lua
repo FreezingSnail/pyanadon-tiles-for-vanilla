@@ -11,9 +11,12 @@ base_tile.subgroup = "py-tiles"
 base_tile.layer = refined_concrete.layer
 base_tile.transition_merges_with_tile_line = { "refined-concrete" }
 
+-- Shared item template: every consumer sets its own icon/icons, but leave a valid
+-- fallback icon so downstream mods reading item.icon never see a missing placeholder.
 local base_item = {
 	type = "item",
-	icon = "__pyindustrygraphics__/graphics/icons/py-.png",
+	icon = data.raw.item["refined-concrete"].icon,
+	icon_size = 64,
 	subgroup = "py-tiles",
 	order = "z[py-tile]",
 	stack_size = 10000,

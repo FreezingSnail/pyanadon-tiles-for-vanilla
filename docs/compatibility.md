@@ -59,7 +59,7 @@ Names below describe tile, item, and recipe families unless noted otherwise. A p
 | `bluestone` | Present | Present | Present | Present |
 | Space Age native placement: foundation, ice platform, space platform foundation, Fulgoran paving, smooth ice allow every loaded tile; adds Fulgoran paving and smooth ice items/recipes | Absent | Present | Absent | Present |
 
-Existing generated items explicitly use Factorio 2.1's `place_as_tile.result` convention with the documented water-tile condition. At `data-final-fixes`, the five Space Age native tile items receive a sorted whitelist of every loaded tile prototype, so unrestricted placement includes planet-mod tiles rather than excluding them through replaced conditions. Generated templates are deep-copied before per-variant mutation. A profile is certified only when its exact data-stage smoke test passes.
+Existing generated items explicitly use Factorio 2.1's `place_as_tile.result` convention with the documented water-tile condition. At `data-final-fixes`, the five Space Age native tile items receive a sorted whitelist of every loaded tile prototype, so unrestricted placement includes planet-mod tiles rather than excluding them through replaced conditions. Generated templates are deep-copied before per-variant mutation; the shared item template carries a valid `refined-concrete` fallback `icon`/`icon_size` so other mods reading `item.icon` on generated `icons`-based items never inherit a missing placeholder path. A profile is certified only when its exact data-stage smoke test passes.
 
 ## Startup settings
 
